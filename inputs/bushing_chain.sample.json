@@ -1,0 +1,132 @@
+{
+  "schema": "bushing-chain-input/v1",
+  "sampleId": "BUSH-CHAIN-BASE-01",
+  "title": "轴套封闭尺寸链 · 基准可重复样例",
+  "units": "mm",
+  "description": "带封闭尺寸链的轴套轴向剖视图。四个基准面 A/C/D/B 依次为左端面、内孔台阶面、径向油孔中心平面、右端面；三个给定独立尺寸 R1/R2/R3 构造第四项封闭量 C0（轴套总长 40）。所有尺寸显示均按特征 ID 引用模型特征，重开此输入得到完全相同的闭合残差 0.00。",
+  "convention": "epsilon = closure.value - sum(sign * ring.value)；几何残差 = 封闭环实测跨度 - sum(sign * 组成环实测跨度)",
+  "view": { "xMin": -11, "xMax": 51, "yMin": -27, "yMax": 40 },
+  "bushing": {
+    "length": 40,
+    "axisY": 0,
+    "mainOuterRadius": 14,
+    "flange": { "x0": 0, "x1": 6, "radius": 18 },
+    "bore": { "leftRadius": 10, "leftEndX": 16, "rightRadius": 7 },
+    "oilHoles": [ { "featureId": "F-HOLE-OIL-1", "diameter": 4 } ],
+    "grooves": []
+  },
+  "features": [
+    { "id": "F-FACE-L", "kind": "face-plane", "name": "左端面", "datum": "A", "stable": true, "intermediate": false, "x": 0, "role": "closure-end" },
+    { "id": "F-SHOULDER", "kind": "face-plane", "name": "内孔台阶面", "datum": "C", "stable": true, "intermediate": true, "x": 16, "role": "chain-node" },
+    { "id": "F-HOLE-OIL-1", "kind": "hole-axis-plane", "name": "径向油孔 Φ4", "datum": "D", "stable": false, "intermediate": true, "x": 26, "holeDiameter": 4, "role": "chain-node" },
+    { "id": "F-FACE-R", "kind": "face-plane", "name": "右端面", "datum": "B", "stable": true, "intermediate": false, "x": 40, "role": "closure-end" }
+  ],
+  "datumPlaneIds": [ "F-FACE-L", "F-SHOULDER", "F-HOLE-OIL-1", "F-FACE-R" ],
+  "chain": {
+    "id": "CH-BUSH-01",
+    "name": "轴套轴向封闭尺寸链",
+    "closure": {
+      "id": "C0",
+      "label": "封闭环 · 轴套总长",
+      "endpointIds": [ "F-FACE-L", "F-FACE-R" ],
+      "value": 40,
+      "tolerance": { "plus": 0.2, "minus": 0.2 }
+    },
+    "rings": [
+      { "id": "R1", "label": "A→C 左端面到台阶面", "endpointIds": [ "F-FACE-L", "F-SHOULDER" ], "value": 16, "sign": 1, "tolerance": 0.1 },
+      { "id": "R2", "label": "C→D 台阶面到油孔中心", "endpointIds": [ "F-SHOULDER", "F-HOLE-OIL-1" ], "value": 10, "sign": 1, "tolerance": 0.1 },
+      { "id": "R3", "label": "D→B 油孔中心到右端面", "endpointIds": [ "F-HOLE-OIL-1", "F-FACE-R" ], "value": 14, "sign": 1, "tolerance": 0.1 }
+    ],
+    "replaced": []
+  },
+  "drivenDimensions": [
+    {
+      "id": "DA",
+      "label": "从动尺寸甲 · 左端面→油孔中心",
+      "endpointIds": [ "F-FACE-L", "F-HOLE-OIL-1" ],
+      "path": [ { "ringId": "R1", "sign": 1 }, { "ringId": "R2", "sign": 1 } ],
+      "expectedBeforeReplacement": 26,
+      "tolerance": 0.2
+    },
+    {
+      "id": "DB",
+      "label": "从动尺寸乙 · 油孔中心→右端面",
+      "endpointIds": [ "F-HOLE-OIL-1", "F-FACE-R" ],
+      "path": [ { "ringId": "R3", "sign": 1 } ],
+      "expectedBeforeReplacement": 14,
+      "tolerance": 0.2
+    }
+  ],
+  "workbenchScenarios": {
+    "stableRebind": {
+      "id": "SC-REBIND-STABLE",
+      "label": "替换约束项：台阶面按稳定基准重建",
+      "oldFeatureId": "F-SHOULDER",
+      "replacementFeature": {
+        "id": "F-SHOULDER-NEW",
+        "kind": "face-plane",
+        "name": "内孔台阶面",
+        "datum": "C",
+        "stable": true,
+        "intermediate": true,
+        "x": 16,
+        "note": "同一稳定基准代号 C 重建，坐标与原面一致"
+      },
+      "expect": { "afterReplace": "LOST", "strategy": "stable-datum", "rebind": "F-SHOULDER-NEW", "epsilon": 0 }
+    },
+    "sameNameHole": {
+      "id": "SC-SAMENAME-HOLE",
+      "label": "替换测试：油孔被同名新孔取代",
+      "oldFeatureId": "F-HOLE-OIL-1",
+      "replacementFeature": {
+        "id": "F-HOLE-OIL-2",
+        "kind": "hole-axis-plane",
+        "name": "径向油孔 Φ4",
+        "datum": "D2",
+        "stable": false,
+        "intermediate": true,
+        "x": 33,
+        "holeDiameter": 4,
+        "note": "显示名称相同，但特征 ID 不同、轴向位置 33（原 26）"
+      },
+      "expect": {
+        "autoRebind": false,
+        "afterReplaceRefStatus": "LOST",
+        "nearestDistanceMm": 7,
+        "naiveNameRebind": { "R2_measured": 17, "R3_measured": 7, "R2_deviation": 7, "R3_deviation": -7, "guard": "WRONG_BINDING" }
+      }
+    },
+    "segmentReplace": {
+      "id": "SC-SEGMENT-REPLACE",
+      "label": "替换闭链段：R2 改为 台阶面→环槽侧面",
+      "oldRingId": "R2",
+      "newFeature": {
+        "id": "F-GROOVE-SIDE",
+        "kind": "face-plane",
+        "name": "环槽侧面",
+        "datum": "G",
+        "stable": false,
+        "intermediate": true,
+        "x": 22,
+        "note": "新切环槽的左侧面，槽口 x=22..24，槽深 2"
+      },
+      "groove": { "x0": 22, "x1": 24, "depth": 2, "referenceFeatureId": "F-GROOVE-SIDE" },
+      "newRing": {
+        "id": "R2N",
+        "label": "C→G 台阶面到环槽侧面（替换段）",
+        "endpointIds": [ "F-SHOULDER", "F-GROOVE-SIDE" ],
+        "value": 6,
+        "sign": 1,
+        "tolerance": 0.1,
+        "replaces": "R2"
+      },
+      "expect": { "epsilonInput": 4, "epsilonGeometry": 4, "uncoveredGapMm": 4, "releasedDriven": "DA", "heldDriven": "DB" }
+    }
+  },
+  "expected": {
+    "baselineInputResidual": 0,
+    "baselineGeometryResidual": 0,
+    "constructedClosure": 40,
+    "planeX": { "F-FACE-L": 0, "F-SHOULDER": 16, "F-HOLE-OIL-1": 26, "F-FACE-R": 40 }
+  }
+}
