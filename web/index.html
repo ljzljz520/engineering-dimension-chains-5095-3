@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尺寸链图形工作台 · 修配垫片验收票</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">链</div>
+    <div>
+      <h1>尺寸链图形工作台 <span class="tag">图形入口</span></h1>
+      <p class="sub">轴套封闭尺寸链工程 · 本次委托：<strong>修配垫片的验收票</strong>（交付技术插画师） · 票号 <code>TICKET-SHIM-20261207-01</code></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="seg" title="切换两份链输入">
+      <span class="seg-label">链输入</span>
+      <select id="input-select" data-control="input">
+        <option value="sample">BUSH-CHAIN-BASE-01 · 基准样例（ε=0）</option>
+        <option value="variant">BUSH-CHAIN-VARIANT-01 · 副本B（R2+2，输入ε=-2）</option>
+      </select>
+    </label>
+    <a class="btn ghost" href="../deliverables/fit-shim-acceptance-ticket.html" target="_blank" rel="noopener">打开验收票（打印件）</a>
+    <button class="btn ghost" id="reset-btn" data-action="reset">复位图形与流程</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-col">
+    <div class="card toolbar-card">
+      <div class="tool-group">
+        <span class="tool-title">拆装事件</span>
+        <button class="btn event-btn" id="event-datum-removed-with-part" data-action="toggle-event-datum">
+          <span class="dot"></span>基准随件拆走
+        </button>
+      </div>
+      <div class="tool-group">
+        <span class="tool-title">替换核查</span>
+        <button class="btn toggle-btn" data-action="toggle-scenario" data-scenario="stableRebind">稳定基准重建 C</button>
+        <button class="btn toggle-btn" data-action="toggle-scenario" data-scenario="sameNameHole">同名孔替换 D→D2</button>
+        <button class="btn toggle-btn" data-action="toggle-scenario" data-scenario="segmentReplace">闭链段替换 R2→R2N</button>
+      </div>
+      <div class="tool-group">
+        <span class="tool-title">视角 / 口径</span>
+        <div class="seg btn-seg" role="group" aria-label="视图切换">
+          <button class="seg-btn active" data-action="set-view" data-view="section">轴向剖视图</button>
+          <button class="seg-btn" data-action="set-view" data-view="assembler">装配者视角</button>
+        </div>
+        <div class="seg btn-seg" role="group" aria-label="尺寸口径">
+          <button class="seg-btn active" data-action="set-dim-mode" data-mode="ticket">票据口径</button>
+          <button class="seg-btn" data-action="set-dim-mode" data-mode="measured">实测口径</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card svg-card">
+      <div class="svg-head">
+        <div id="input-readout" class="input-readout"></div>
+        <div class="legend-hint">红色=失效/分歧审计叠加；蓝色=尺寸链；高亮青色=<strong>「表面仍是基准」C 投影</strong></div>
+      </div>
+      <div id="svg-stage" class="svg-stage" aria-live="polite"></div>
+    </div>
+
+    <div class="card layers-card">
+      <div class="layers-head">
+        <h2>零件投影停用（供技术插画师核对实物）</h2>
+        <p>在图形界面单独停用「表面仍是基准」用到的零件投影，其余投影保持显示，以便借装配者视角与实物逐项核对。</p>
+      </div>
+      <div class="special-toggle" id="surface-datum-toggle-row">
+        <label class="switch-row" data-testid="toggle-surface-datum-projection-row">
+          <span class="switch-text">
+            <strong data-testid="toggle-surface-datum-projection-label">单独停用「表面仍是基准」用到的零件投影</strong>
+            <small>目标投影 <code>PROJ-SURFACE-C</code>：内孔台阶面 C 的高亮轮廓、C 基准符号与标注（不含轴套本体轮廓）</small>
+          </span>
+          <input type="checkbox" id="toggle-surface-datum-projection" data-testid="toggle-surface-datum-projection" checked>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+        <div id="illustrator-check-status" class="check-status">插画师核对状态：C 投影显示中 —— 可与装配者视角中的台阶面实物对照。</div>
+      </div>
+      <div id="layer-list" class="layer-list"></div>
+    </div>
+
+    <div class="card log-card">
+      <h2>图形入口操作日志</h2>
+      <ol id="event-log" class="event-log"></ol>
+    </div>
+  </section>
+
+  <aside class="panel-col">
+    <section class="card verdict-card" id="acceptance-card">
+      <div class="card-title-row">
+        <h2>验收 · 装回去的余隙</h2>
+        <span id="verdict-badge" class="badge-ok">验收通过</span>
+      </div>
+      <div id="acceptance-body"></div>
+      <div class="path-switch">
+        <span class="tool-title">复绑路径（决定可比性）</span>
+        <label class="radio-row"><input type="radio" name="path" value="stableAnchor" checked>
+          <span><strong>稳定基准锚定 + A/B 封闭端实测</strong><br><small>保持拆前基准帧，余隙可与拆前比较（验收采用）</small></span></label>
+        <label class="radio-row"><input type="radio" name="path" value="abandon">
+          <span><strong>放弃旧基准 · 按同名新孔复绑</strong><br><small>新尺寸 16+17+7=40 能闭合，但 D→D2 换帧，余隙不可与拆前比较（WRONG_BINDING）</small></span></label>
+      </div>
+      <button class="btn primary block" data-action="verify-clearance">核对「装回去的余隙」</button>
+      <div id="verify-flash" class="verify-flash" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>票据引用审计 · 失效来源定位</h2>
+      <div id="audit-body" class="audit-table-wrap"></div>
+    </section>
+
+    <section class="card divergence-card">
+      <h2>第一次分歧（锚定「表面仍是基准」）</h2>
+      <div id="divergence-body"></div>
+    </section>
+
+    <section class="card decision-card">
+      <h2>节点决策 · 交付期限交换</h2>
+      <div id="decision-body"></div>
+      <div class="btn-row">
+        <button class="btn primary" data-action="run-decision">程序在「表面仍是基准」先行决定</button>
+        <button class="btn" id="swap-deadlines-btn" data-action="swap-deadlines">交换两项交付期限</button>
+      </div>
+      <div id="schedule-body"></div>
+    </section>
+
+    <section class="card ticket-links-card">
+      <h2>验收票交付物</h2>
+      <ul class="file-links">
+        <li><a href="../deliverables/fit-shim-acceptance-ticket.html" target="_blank" rel="noopener">修配垫片的验收票（HTML 打印件 · 插画师）</a></li>
+        <li><a href="../deliverables/fit-shim-acceptance-ticket.md" target="_blank" rel="noopener">验收票（Markdown 文字版）</a></li>
+        <li><a href="../deliverables/fit-shim-acceptance-ticket.json" target="_blank" rel="noopener">验收票（JSON 机器票）</a></li>
+        <li><a href="../deliverables/verification-report.json" target="_blank" rel="noopener">输入 expect 预言值自检报告（24 项）</a></li>
+        <li><button class="link-btn" data-action="download-json">下载当前工作台模型 JSON</button></li>
+      </ul>
+      <p class="note">命令行重建：<code>node tools/build-ticket.mjs</code>；本地服务：<code>node tools/serve.mjs</code> → http://localhost:8123/web/</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  尺寸链工程 · 图形工作台 v1.0 ｜ 内核 <code>src/chain-engine.js</code>（与票据生成器、Node 自检共用）｜ 验收口径：以「装回去的余隙」为准
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../src/chain-engine.js"></script>
+<script src="fixtures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

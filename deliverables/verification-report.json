@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-07T20:44:57.911Z",
+  "engineVersion": "1.0.0",
+  "oracleAllPass": true,
+  "passCount": 24,
+  "totalCount": 24,
+  "checks": [
+    {
+      "id": "BASE_EPS_INPUT",
+      "description": "样例输入闭合残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "BASE_EPS_GEOM",
+      "description": "样例几何残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "BASE_CONSTRUCTED",
+      "description": "样例三组成环构造闭合量",
+      "expected": 40,
+      "actual": 40,
+      "pass": true
+    },
+    {
+      "id": "BASE_PLANEX",
+      "description": "样例平面坐标映射",
+      "expected": "{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}",
+      "actual": "{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}",
+      "pass": true
+    },
+    {
+      "id": "VAR_EPS_INPUT",
+      "description": "副本 B 输入残差（R2 10→12）",
+      "expected": -2,
+      "actual": -2,
+      "pass": true
+    },
+    {
+      "id": "VAR_EPS_GEOM",
+      "description": "副本 B 几何残差（坐标未变）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "VAR_CONSTRUCTED",
+      "description": "副本 B 构造闭合量",
+      "expected": 42,
+      "actual": 42,
+      "pass": true
+    },
+    {
+      "id": "REBIND_STATUS",
+      "description": "稳定重建后旧引用状态",
+      "expected": "LOST",
+      "actual": "LOST",
+      "pass": true
+    },
+    {
+      "id": "REBIND_TARGET",
+      "description": "稳定基准策略复绑目标",
+      "expected": "F-SHOULDER-NEW",
+      "actual": "F-SHOULDER-NEW",
+      "pass": true
+    },
+    {
+      "id": "REBIND_EPS",
+      "description": "稳定复绑残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "NAME_AUTO_REBIND",
+      "description": "同名孔禁止自动复绑",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "NAME_REF_STATUS",
+      "description": "同名替换后引用状态",
+      "expected": "LOST",
+      "actual": "LOST",
+      "pass": true
+    },
+    {
+      "id": "NAME_NEAREST",
+      "description": "新旧孔最近距离",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R2_MEAS",
+      "description": "朴素同名复绑 R2 实测",
+      "expected": 17,
+      "actual": 17,
+      "pass": true
+    },
+    {
+      "id": "NAME_R3_MEAS",
+      "description": "朴素同名复绑 R3 实测",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R2_DEV",
+      "description": "R2 偏差",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R3_DEV",
+      "description": "R3 偏差",
+      "expected": -7,
+      "actual": -7,
+      "pass": true
+    },
+    {
+      "id": "NAME_GUARD",
+      "description": "错误绑定守卫",
+      "expected": "WRONG_BINDING",
+      "actual": "WRONG_BINDING",
+      "pass": true
+    },
+    {
+      "id": "SEG_EPS_INPUT",
+      "description": "段替换输入残差",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_EPS_GEOM",
+      "description": "段替换几何残差",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_GAP",
+      "description": "未覆盖跨度",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_RELEASED_DA",
+      "description": "释放的从动尺寸",
+      "expected": "DA",
+      "actual": "DA",
+      "pass": true
+    },
+    {
+      "id": "SEG_HELD_DB",
+      "description": "保持的从动尺寸",
+      "expected": "DB",
+      "actual": "DB",
+      "pass": true
+    },
+    {
+      "id": "VAR_SCENARIO_PARITY",
+      "description": "副本 B 场景预言一致",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "acceptance": {
+    "accepted": true,
+    "ticketStatus": "ISSUED_TO_ILLUSTRATOR",
+    "finalCheck": "装回去的余隙复核完成：装回去的余隙 0.3 mm 落在验收带 [0.1, 0.5]，与拆前 0.3 mm 同基准可比（Δ=0.00），验收通过"
+  }
+}

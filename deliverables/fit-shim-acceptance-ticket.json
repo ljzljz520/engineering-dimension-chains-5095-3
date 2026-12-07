@@ -1,0 +1,710 @@
+{
+  "schema": "fit-shim-acceptance-ticket/v1",
+  "ticketId": "TICKET-SHIM-20261207-01",
+  "commissionId": "COMM-SHIM-ACCEPT-01",
+  "title": "修配垫片的验收票",
+  "deliverableTo": "技术插画师",
+  "issuedDate": "2026-12-07",
+  "generatedAt": "2026-12-07T20:44:57.911Z",
+  "units": "mm",
+  "acceptancePhrase": "装回去的余隙",
+  "chainLedger": [
+    {
+      "inputId": "BUSH-CHAIN-BASE-01",
+      "role": "权威链样例 BUSH-CHAIN-BASE-01（验收票据引用基线）",
+      "title": "轴套封闭尺寸链 · 基准可重复样例",
+      "closureValue": 40,
+      "constructedClosure": 40,
+      "epsilonInput": 0,
+      "closureMeasured": 40,
+      "geometrySum": 40,
+      "epsilonGeometry": 0,
+      "closesInput": true,
+      "closesGeometry": true
+    },
+    {
+      "inputId": "BUSH-CHAIN-VARIANT-01",
+      "role": "输入副本情形 B（R2 记录值 +2 的符号核对）",
+      "title": "轴套封闭尺寸链 · 输入副本情形 B（R2 改动 +2）",
+      "closureValue": 40,
+      "constructedClosure": 42,
+      "epsilonInput": -2,
+      "closureMeasured": 40,
+      "geometrySum": 40,
+      "epsilonGeometry": 0,
+      "closesInput": false,
+      "closesGeometry": true
+    }
+  ],
+  "datumSurvivalAudit": {
+    "intermediateDatums": [
+      {
+        "datum": "C",
+        "featureId": "F-SHOULDER",
+        "stable": true,
+        "disposition": "SURFACE_STILL_DATUM",
+        "survives": true,
+        "successor": "F-SHOULDER-NEW",
+        "x": 16
+      },
+      {
+        "datum": "D",
+        "featureId": "F-HOLE-OIL-1",
+        "stable": false,
+        "disposition": "DATUM_CARRIED_AWAY_WITH_PART",
+        "survives": false,
+        "successor": "F-HOLE-OIL-2 (D2@33)"
+      }
+    ],
+    "survivingIntermediateDatumCount": 1,
+    "statement": "两条量测链几何上均能闭合；本次拆装核验票据所引两个中间基准 C、D：仅 C 凭稳定基准代号与同坐标重建而仍为基准（「表面仍是基准」），D 随被拆换的油孔件带走（「基准随件拆走」）。"
+  },
+  "measurementChains": {
+    "pre": {
+      "id": "MC-PRE-DISASSEMBLY",
+      "label": "两条量测链之一 · 拆前量测链（票据存档）",
+      "closes": true,
+      "epsilon": 0,
+      "rings": [
+        {
+          "id": "H-HOUSE",
+          "label": "箱体定位跨度",
+          "value": 50.2,
+          "sign": 1
+        },
+        {
+          "id": "L-BUSH",
+          "label": "轴套总长 C0",
+          "value": 40,
+          "sign": -1
+        },
+        {
+          "id": "S-SHIM-BEFORE",
+          "label": "拆前垫片组",
+          "value": 9.9,
+          "sign": -1
+        }
+      ],
+      "closure": {
+        "id": "GAP-PRE",
+        "label": "拆前余隙",
+        "value": 0.3
+      },
+      "datumFrame": "轴套原始基准 A-C-D-B（D=F-HOLE-OIL-1@26）+ 箱体两定位面"
+    },
+    "post": {
+      "id": "MC-POST-REASSEMBLY",
+      "label": "两条量测链之二 · 装回量测链（本次复核）",
+      "closes": true,
+      "epsilon": 0,
+      "rings": [
+        {
+          "id": "H-HOUSE",
+          "label": "箱体定位跨度（箱体未拆，基准存续）",
+          "value": 50.2,
+          "sign": 1
+        },
+        {
+          "id": "L-BUSH",
+          "label": "轴套总长 C0（A/B 封闭端几何实测，两份输入几何残差 0）",
+          "value": 40,
+          "sign": -1
+        },
+        {
+          "id": "S-SHIM-AFTER",
+          "label": "装回垫片组（同组复算 9.90）",
+          "value": 9.9,
+          "sign": -1
+        }
+      ],
+      "closure": {
+        "id": "GAP-REASSY",
+        "label": "装回去的余隙",
+        "value": 0.3
+      },
+      "datumFrame": "A(F-FACE-L@0)/B(F-FACE-R@40) 稳定封闭端 + C 稳定复绑 F-SHOULDER-NEW@16；D 已随件拆走，不进入验收量测帧"
+    }
+  },
+  "referenceAudit": {
+    "findings": [
+      {
+        "refId": "F-FACE-L",
+        "kind": "face-plane",
+        "name": "左端面",
+        "datum": "A",
+        "usedBy": [
+          "C0 封闭环端点",
+          "R1",
+          "DA",
+          "装回余隙链 L-BUSH 起点"
+        ],
+        "status": "VALID",
+        "statusLabel": "引用有效",
+        "currentFeatureId": "F-FACE-L",
+        "x": 0,
+        "evidence": "特征 ID、坐标 x=0、stable=true 均未变"
+      },
+      {
+        "refId": "F-SHOULDER",
+        "kind": "face-plane",
+        "name": "内孔台阶面",
+        "datum": "C",
+        "usedBy": [
+          "R1/R2 节点",
+          "稳定基准复绑锚点"
+        ],
+        "status": "SURFACE_STILL_DATUM",
+        "statusLabel": "表面仍是基准",
+        "oldReferenceStatus": "LOST",
+        "currentFeatureId": "F-SHOULDER-NEW",
+        "replacement": {
+          "id": "F-SHOULDER-NEW",
+          "kind": "face-plane",
+          "name": "内孔台阶面",
+          "datum": "C",
+          "stable": true,
+          "intermediate": true,
+          "x": 16,
+          "note": "同一稳定基准代号 C 重建，坐标与原面一致"
+        },
+        "x": 16,
+        "sameDatumCode": true,
+        "sameCoordinate": true,
+        "reboundEpsilon": 0,
+        "evidence": "旧特征 ID 引用 LOST，但同一稳定基准代号 C 以 F-SHOULDER-NEW 在 x=16 重建，复绑 epsilon=0"
+      },
+      {
+        "refId": "F-HOLE-OIL-1",
+        "kind": "hole-axis-plane",
+        "name": "径向油孔 Φ4",
+        "datum": "D",
+        "usedBy": [
+          "R2/R3 节点",
+          "DB",
+          "旧票据量测链"
+        ],
+        "status": "DATUM_REMOVED_WITH_PART",
+        "statusLabel": "基准随件拆走",
+        "oldReferenceStatus": "LOST",
+        "currentFeatureId": "F-HOLE-OIL-2",
+        "xBefore": 26,
+        "xAfter": 33,
+        "nearestDistanceMm": 7,
+        "autoRebind": false,
+        "nameMatchOnly": true,
+        "guard": "WRONG_BINDING",
+        "evidence": "同名新孔 F-HOLE-OIL-2（D2）位于 x=33，与旧源 x=26 相距 7 mm；按显示名复绑得到 R2=17/R3=7，偏差 +7.00/-7.00，触发 WRONG_BINDING"
+      },
+      {
+        "refId": "F-FACE-R",
+        "kind": "face-plane",
+        "name": "右端面",
+        "datum": "B",
+        "usedBy": [
+          "C0 封闭环端点",
+          "R3",
+          "DB",
+          "装回余隙链 L-BUSH 终点"
+        ],
+        "status": "VALID",
+        "statusLabel": "引用有效",
+        "currentFeatureId": "F-FACE-R",
+        "x": 40,
+        "evidence": "特征 ID、坐标 x=40、stable=true 均未变"
+      },
+      {
+        "refId": "R2",
+        "kind": "chain-ring",
+        "name": "C→D 台阶面到油孔中心（闭链段）",
+        "usedBy": [
+          "CH-BUSH-01",
+          "DA 路径"
+        ],
+        "status": "SEGMENT_REPLACED",
+        "statusLabel": "闭链段已替换",
+        "replacedBy": "R2N",
+        "newFeatureId": "F-GROOVE-SIDE",
+        "newSegment": "C→G 台阶面到环槽侧面（替换段）",
+        "epsilonInput": 4,
+        "epsilonGeometry": 4,
+        "uncoveredGapMm": 4,
+        "releasedDriven": "DA",
+        "heldDriven": "DB",
+        "evidence": "R2 替换为 R2N（C→环槽侧面 G@x=22，值 6）后，闭链残差 4，G→旧节点 D 的未覆盖跨度 4 mm；DA 释放、DB 保持"
+      }
+    ],
+    "staleSourceCount": 2
+  },
+  "firstDivergence": {
+    "anchor": {
+      "nodeId": "F-SHOULDER",
+      "label": "表面仍是基准",
+      "datum": "C",
+      "x": 16,
+      "result": "SURFACE_STILL_DATUM",
+      "reboundTo": "F-SHOULDER-NEW",
+      "epsilon": 0,
+      "note": "沿票据链从 A 向 B 复核，第一个被确认仍存续的基准节点即此锚点"
+    },
+    "location": {
+      "chainId": "CH-BUSH-01",
+      "ringId": "R2",
+      "segment": "C→D",
+      "positionFromAnchor": 1,
+      "fromFeatureId": "F-HOLE-OIL-1",
+      "toFeatureId": "F-HOLE-OIL-2",
+      "xBefore": 26,
+      "xAfter": 33,
+      "divergenceMm": 7,
+      "measuredBefore": {
+        "R2": 10,
+        "R3": 14
+      },
+      "measuredAfterNameRebind": {
+        "R2": 17,
+        "R3": 7
+      },
+      "deviations": {
+        "R2": 7,
+        "R3": -7
+      },
+      "guard": "WRONG_BINDING"
+    },
+    "inputCopyDivergence": {
+      "inputId": "BUSH-CHAIN-VARIANT-01",
+      "ringId": "R2",
+      "sampleValue": 10,
+      "variantValue": 12,
+      "delta": 2,
+      "epsilonSample": 0,
+      "epsilonVariant": -2,
+      "note": "输入副本仅改动 R2 记录值 +2：票据录入分歧，几何坐标链仍闭合（几何残差 0）"
+    },
+    "routes": {
+      "stableAnchor": {
+        "id": "ROUTE-STABLE-ANCHOR",
+        "label": "稳定基准锚定 + 封闭端实测（验收采用）",
+        "closes": true,
+        "epsilonGeometry": 0,
+        "comparableWithBefore": true,
+        "preservesDatumFrame": true,
+        "clearance": 0.3
+      },
+      "abandonOldDatumNameRebind": {
+        "id": "ROUTE-ABANDON-OLD-DATUM",
+        "label": "放弃旧基准、按同名新孔复绑（捷径，否决）",
+        "closesArithmetically": true,
+        "closureSum": 40,
+        "ringMeasured": {
+          "R2": 17,
+          "R3": 7
+        },
+        "deviations": {
+          "R2": 7,
+          "R3": -7
+        },
+        "guard": "WRONG_BINDING",
+        "comparableWithBefore": false,
+        "preservesDatumFrame": false,
+        "clearanceNumericSameAtEnds": 0.3,
+        "reason": "新尺寸 16+17+7=40 虽能闭合，但中间基准由 D@26 换成 D2@33，拆前 C→D=10、D→B=14 与装回 17、7 不在同一基准系；修配后的余隙不能再与拆前比较"
+      }
+    }
+  },
+  "shimAcceptance": {
+    "quantityId": "GAP-REASSY",
+    "label": "装回去的余隙",
+    "formulaBefore": "50.2 - 40.00 - 9.9",
+    "formulaAfter": "50.2 - 40.00 - 9.9",
+    "housingSpan": 50.2,
+    "bushingLength": 40,
+    "shimThicknessBefore": 9.9,
+    "shimThicknessAfter": 9.9,
+    "gapBefore": 0.3,
+    "gapAfter": 0.3,
+    "deltaMm": 0,
+    "spec": {
+      "min": 0.1,
+      "max": 0.5,
+      "nominal": 0.3,
+      "toleranceNote": "轴向端余隙验收带（修配垫片后）"
+    },
+    "withinSpec": true,
+    "comparableWithBefore": true,
+    "compareToleranceMm": 0.02,
+    "accepted": true,
+    "verdict": "ACCEPT",
+    "verdictText": "装回去的余隙 0.3 mm 落在验收带 [0.1, 0.5]，与拆前 0.3 mm 同基准可比（Δ=0.00），验收通过"
+  },
+  "shimStacks": {
+    "before": [
+      {
+        "leafId": "SHIM-L50",
+        "thickness": 5,
+        "label": "垫料片 5.00"
+      },
+      {
+        "leafId": "SHIM-L30",
+        "thickness": 3,
+        "label": "垫料片 3.00"
+      },
+      {
+        "leafId": "SHIM-L10",
+        "thickness": 1,
+        "label": "垫料片 1.00"
+      },
+      {
+        "leafId": "SHIM-L90",
+        "thickness": 0.9,
+        "label": "垫料片 0.90"
+      }
+    ],
+    "after": [
+      {
+        "leafId": "SHIM-L50",
+        "thickness": 5,
+        "label": "垫料片 5.00"
+      },
+      {
+        "leafId": "SHIM-L30",
+        "thickness": 3,
+        "label": "垫料片 3.00"
+      },
+      {
+        "leafId": "SHIM-L10",
+        "thickness": 1,
+        "label": "垫料片 1.00"
+      },
+      {
+        "leafId": "SHIM-L90",
+        "thickness": 0.9,
+        "label": "垫料片 0.90"
+      }
+    ],
+    "reservedLastLeaf": {
+      "leafId": "SHIM-L05",
+      "thickness": 0.5,
+      "label": "最后一片垫料",
+      "disposition": "RESERVED_FOR_DELIVERY",
+      "note": "库存最后一片 0.50 垫料不投入本次装回，随验收票交件包留给装配者作最终微调"
+    }
+  },
+  "checkpointDecision": {
+    "checkpointId": "CP-SURFACE-DATUM",
+    "checkpointLabel": "表面仍是基准",
+    "policy": "PROGRAM_DECIDES_FIRST_AT_CHECKPOINT",
+    "rule": "在「表面仍是基准」节点由程序先行作决定；当稳定基准复绑证据充分且多查一次会使后件越过交付期限时，选择 KEEP_LAST_SHIM_AND_DELIVER，不消耗最后一次补证",
+    "remainingSupplementaryEvidenceBefore": 1,
+    "decisionId": "DECIDE_NOW_KEEP_LAST_SHIM",
+    "selectedOptionId": "KEEP_LAST_SHIM_AND_DELIVER",
+    "selectedOptionLabel": "留最后一片垫料给交件",
+    "rejectedOptionId": "REMEASURE_DATUM_SURFACE",
+    "rejectedOptionLabel": "复测基准面",
+    "consumeSupplementaryEvidence": 0,
+    "remainingSupplementaryEvidenceAfter": 1,
+    "reserveLastShimLeaf": true,
+    "reservedLeaf": {
+      "leafId": "SHIM-L05",
+      "thickness": 0.5,
+      "label": "最后一片垫料",
+      "disposition": "RESERVED_FOR_DELIVERY",
+      "note": "库存最后一片 0.50 垫料不投入本次装回，随验收票交件包留给装配者作最终微调"
+    },
+    "decisionAt": "2026-12-07T20:00:00+08:00",
+    "rationale": [
+      "「表面仍是基准」锚点 F-SHOULDER（基准 C）已按稳定基准代号同坐标复绑：复绑 epsilon=0、几何残差 0，稳定复绑成立，补证证据已充分。",
+      "若把最后一次补证用于「复测基准面」，将新增 22h 复测/交接周期；后件 ETA 由 2026-12-08T16:30:00+08:00 推迟到 2026-12-09T14:00:00+08:00。",
+      "程序按委托规则在该节点先行作决定：不再多查「表面仍是基准」，选择「留最后一片垫料给交件」，SHIM-L05（0.50 mm）随交件包保留。"
+    ],
+    "counterfactualRemeasure": {
+      "optionId": "REMEASURE_DATUM_SURFACE",
+      "consumesEvidence": 1,
+      "extraDelayHours": 22,
+      "surfaceReady": "2026-12-08T18:00:00+08:00",
+      "nextItemEta": "2026-12-09T14:00:00+08:00",
+      "nextItemWouldBeLateAgainstOriginalDeadline": true,
+      "lateByHoursAgainstOriginalDeadline": 2
+    },
+    "immediatePath": {
+      "surfaceReady": "2026-12-07T20:30:00+08:00",
+      "nextItemEta": "2026-12-08T16:30:00+08:00"
+    }
+  },
+  "deadlineSwap": {
+    "instruction": "交换「表面仍是基准」与后件的交付期限",
+    "performed": true,
+    "exchange": {
+      "T-SURFACE-DATUM": {
+        "from": "2026-12-08T18:00:00+08:00",
+        "to": "2026-12-09T12:00:00+08:00"
+      },
+      "T-NEXT-DELIVERY": {
+        "from": "2026-12-09T12:00:00+08:00",
+        "to": "2026-12-08T18:00:00+08:00"
+      }
+    },
+    "swappedAt": "2026-12-07T20:44:57.913Z",
+    "itemsAfterSwap": [
+      {
+        "id": "T-SURFACE-DATUM",
+        "label": "「表面仍是基准」核查与补证决定",
+        "kind": "checkpoint",
+        "deadlineBefore": "2026-12-08T18:00:00+08:00",
+        "plannedDurationHours": 0.5,
+        "deadline": "2026-12-09T12:00:00+08:00",
+        "swappedWith": "T-NEXT-DELIVERY"
+      },
+      {
+        "id": "T-NEXT-DELIVERY",
+        "label": "后件：技术插画师装配者视角核对图 + 验收票交件（含最后一片垫料）",
+        "kind": "delivery",
+        "deadlineBefore": "2026-12-09T12:00:00+08:00",
+        "plannedDurationHours": 20,
+        "deadline": "2026-12-08T18:00:00+08:00",
+        "swappedWith": "T-SURFACE-DATUM"
+      }
+    ],
+    "impact": {
+      "rows": [
+        {
+          "id": "T-SURFACE-DATUM",
+          "label": "「表面仍是基准」核查与补证决定",
+          "kind": "checkpoint",
+          "deadlineBefore": "2026-12-08T18:00:00+08:00",
+          "deadlineCurrent": "2026-12-09T12:00:00+08:00",
+          "swapped": true,
+          "etaWithDecisionNow": "2026-12-07T20:30:00+08:00",
+          "meetCurrentDeadline": true,
+          "slackHours": 39.5
+        },
+        {
+          "id": "T-NEXT-DELIVERY",
+          "label": "后件：技术插画师装配者视角核对图 + 验收票交件（含最后一片垫料）",
+          "kind": "delivery",
+          "deadlineBefore": "2026-12-09T12:00:00+08:00",
+          "deadlineCurrent": "2026-12-08T18:00:00+08:00",
+          "swapped": true,
+          "etaWithDecisionNow": "2026-12-08T16:30:00+08:00",
+          "meetCurrentDeadline": true,
+          "slackHours": 1.5
+        }
+      ],
+      "counterfactualExtraCheck": {
+        "extraDelayHours": 22,
+        "nextItemEtaWithExtraCheck": "2026-12-09T14:00:00+08:00",
+        "nextItemDeadlineAfterSwap": "2026-12-08T18:00:00+08:00",
+        "lateByHoursAfterSwap": 20,
+        "note": "若在「表面仍是基准」多查一次（复测基准面），交换期限后的后件将晚交约 20 小时"
+      }
+    }
+  },
+  "illustratorHandover": {
+    "audience": "技术插画师",
+    "viewMode": "assembler",
+    "viewLabel": "装配者视角（自垫片侧沿轴线看向轴套）",
+    "checkInstruction": "借装配者的视角核对实物：重点核对垫片环、法兰端面 A、内孔台阶面 C 与油孔/环槽位置",
+    "projectionToggle": {
+      "testId": "toggle-surface-datum-projection",
+      "targetProjectionId": "PROJ-SURFACE-C",
+      "label": "单独停用「表面仍是基准」用到的零件投影",
+      "effect": "仅隐藏内孔台阶面 C 的投影组（含 C 基准符号），箱体、垫片、轴套本体、油孔等其余投影保持显示"
+    },
+    "graphicalEntry": {
+      "actionId": "event-datum-removed-with-part",
+      "label": "基准随件拆走",
+      "entry": "web/index.html 图形工作台工具栏"
+    }
+  },
+  "graphicalEvents": [
+    {
+      "actionId": "event-datum-removed-with-part",
+      "label": "基准随件拆走",
+      "entry": "web/index.html 图形工作台工具栏",
+      "at": "2026-12-07T20:44:57.911Z",
+      "result": "D 基准来源 F-HOLE-OIL-1@26 标记为随件拆走；图形切换到 F-HOLE-OIL-2@33；第一次分歧定位 R2（+7 mm）"
+    },
+    {
+      "actionId": "toggle-surface-datum-projection",
+      "label": "单独停用「表面仍是基准」用到的零件投影",
+      "targetProjectionId": "PROJ-SURFACE-C",
+      "performedBy": "技术插画师（装配者视角核对）",
+      "effect": "仅隐藏内孔台阶面 C 的投影组（含 C 基准符号），箱体、垫片、轴套本体、油孔等其余投影保持显示"
+    }
+  ],
+  "oracleChecks": [
+    {
+      "id": "BASE_EPS_INPUT",
+      "description": "样例输入闭合残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "BASE_EPS_GEOM",
+      "description": "样例几何残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "BASE_CONSTRUCTED",
+      "description": "样例三组成环构造闭合量",
+      "expected": 40,
+      "actual": 40,
+      "pass": true
+    },
+    {
+      "id": "BASE_PLANEX",
+      "description": "样例平面坐标映射",
+      "expected": "{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}",
+      "actual": "{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}",
+      "pass": true
+    },
+    {
+      "id": "VAR_EPS_INPUT",
+      "description": "副本 B 输入残差（R2 10→12）",
+      "expected": -2,
+      "actual": -2,
+      "pass": true
+    },
+    {
+      "id": "VAR_EPS_GEOM",
+      "description": "副本 B 几何残差（坐标未变）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "VAR_CONSTRUCTED",
+      "description": "副本 B 构造闭合量",
+      "expected": 42,
+      "actual": 42,
+      "pass": true
+    },
+    {
+      "id": "REBIND_STATUS",
+      "description": "稳定重建后旧引用状态",
+      "expected": "LOST",
+      "actual": "LOST",
+      "pass": true
+    },
+    {
+      "id": "REBIND_TARGET",
+      "description": "稳定基准策略复绑目标",
+      "expected": "F-SHOULDER-NEW",
+      "actual": "F-SHOULDER-NEW",
+      "pass": true
+    },
+    {
+      "id": "REBIND_EPS",
+      "description": "稳定复绑残差",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "NAME_AUTO_REBIND",
+      "description": "同名孔禁止自动复绑",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "NAME_REF_STATUS",
+      "description": "同名替换后引用状态",
+      "expected": "LOST",
+      "actual": "LOST",
+      "pass": true
+    },
+    {
+      "id": "NAME_NEAREST",
+      "description": "新旧孔最近距离",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R2_MEAS",
+      "description": "朴素同名复绑 R2 实测",
+      "expected": 17,
+      "actual": 17,
+      "pass": true
+    },
+    {
+      "id": "NAME_R3_MEAS",
+      "description": "朴素同名复绑 R3 实测",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R2_DEV",
+      "description": "R2 偏差",
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "NAME_R3_DEV",
+      "description": "R3 偏差",
+      "expected": -7,
+      "actual": -7,
+      "pass": true
+    },
+    {
+      "id": "NAME_GUARD",
+      "description": "错误绑定守卫",
+      "expected": "WRONG_BINDING",
+      "actual": "WRONG_BINDING",
+      "pass": true
+    },
+    {
+      "id": "SEG_EPS_INPUT",
+      "description": "段替换输入残差",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_EPS_GEOM",
+      "description": "段替换几何残差",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_GAP",
+      "description": "未覆盖跨度",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "id": "SEG_RELEASED_DA",
+      "description": "释放的从动尺寸",
+      "expected": "DA",
+      "actual": "DA",
+      "pass": true
+    },
+    {
+      "id": "SEG_HELD_DB",
+      "description": "保持的从动尺寸",
+      "expected": "DB",
+      "actual": "DB",
+      "pass": true
+    },
+    {
+      "id": "VAR_SCENARIO_PARITY",
+      "description": "副本 B 场景预言一致",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "oracleAllPass": true,
+  "acceptance": {
+    "accepted": true,
+    "ticketStatus": "ISSUED_TO_ILLUSTRATOR",
+    "finalCheck": "装回去的余隙复核完成：装回去的余隙 0.3 mm 落在验收带 [0.1, 0.5]，与拆前 0.3 mm 同基准可比（Δ=0.00），验收通过"
+  }
+}

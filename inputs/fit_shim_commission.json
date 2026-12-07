@@ -1,0 +1,143 @@
+{
+  "schema": "fit-shim-commission/v1",
+  "commissionId": "COMM-SHIM-ACCEPT-01",
+  "ticketId": "TICKET-SHIM-20261207-01",
+  "title": "修配垫片的验收票",
+  "deliverableTo": "技术插画师",
+  "issuedDate": "2026-12-07",
+  "units": "mm",
+  "planAsOf": "2026-12-07T20:00:00+08:00",
+  "sourceChainInputs": [
+    "inputs/bushing_chain.sample.json",
+    "inputs/bushing_chain.variant.json"
+  ],
+  "acceptance": {
+    "quantityId": "GAP-REASSY",
+    "quantityLabel": "装回去的余隙",
+    "spec": { "min": 0.10, "max": 0.50, "nominal": 0.30, "toleranceNote": "轴向端余隙验收带（修配垫片后）" },
+    "comparison": {
+      "preQuantityId": "GAP-PRE",
+      "preLabel": "拆前余隙",
+      "compareToleranceMm": 0.02,
+      "rule": "只有同一基准帧（A/B 稳定封闭端 + C 稳定基准面）下测得的装回余隙才允许与拆前余隙比较"
+    }
+  },
+  "assembly": {
+    "note": "修配垫片位于轴套左端面 A(F-FACE-L@x=0) 与箱体垫片座面 F-HOUSE-SEAT 之间；箱体端盖定位面 F-COVER-FACE 位于轴套右端面 B(F-FACE-R@x=40) 外侧。坐标沿用轴套输入视图 xMin=-11..xMax=51。",
+    "housingSpan": {
+      "id": "H-HOUSE",
+      "label": "箱体定位跨度：垫片座面 → 端盖定位面",
+      "sourceEndpointIds": ["F-HOUSE-SEAT", "F-COVER-FACE"],
+      "xSeat": -9.90,
+      "xCover": 40.30,
+      "value": 50.20,
+      "sign": 1,
+      "stableAcrossTeardown": true
+    },
+    "bushingLengthRing": {
+      "id": "L-BUSH",
+      "label": "轴套总长（CH-BUSH-01 封闭环 C0 的几何实测）",
+      "sourceEndpointIds": ["F-FACE-L", "F-FACE-R"],
+      "value": 40.00,
+      "sign": -1,
+      "basis": "两份链输入的几何残差均为 0，平面坐标 A=0、B=40 未随替换场景改变"
+    },
+    "shimStackBefore": {
+      "id": "S-SHIM-BEFORE",
+      "label": "拆前在位修配垫片组厚度（旧验收票记录）",
+      "value": 9.90,
+      "sign": -1,
+      "leaves": [
+        { "leafId": "SHIM-L50", "thickness": 5.00, "label": "垫料片 5.00" },
+        { "leafId": "SHIM-L30", "thickness": 3.00, "label": "垫料片 3.00" },
+        { "leafId": "SHIM-L10", "thickness": 1.00, "label": "垫料片 1.00" },
+        { "leafId": "SHIM-L90", "thickness": 0.90, "label": "垫料片 0.90" }
+      ],
+      "recordedGapBefore": 0.30
+    },
+    "shimStackAfter": {
+      "id": "S-SHIM-AFTER",
+      "label": "装回时选用的同一组修配垫片（复核算厚不变）",
+      "value": 9.90,
+      "sign": -1,
+      "leaves": [
+        { "leafId": "SHIM-L50", "thickness": 5.00, "label": "垫料片 5.00" },
+        { "leafId": "SHIM-L30", "thickness": 3.00, "label": "垫料片 3.00" },
+        { "leafId": "SHIM-L10", "thickness": 1.00, "label": "垫料片 1.00" },
+        { "leafId": "SHIM-L90", "thickness": 0.90, "label": "垫料片 0.90" }
+      ]
+    },
+    "lastShimLeaf": {
+      "leafId": "SHIM-L05",
+      "thickness": 0.50,
+      "label": "最后一片垫料",
+      "disposition": "RESERVED_FOR_DELIVERY",
+      "note": "库存最后一片 0.50 垫料不投入本次装回，随验收票交件包留给装配者作最终微调"
+    }
+  },
+  "checkpoint": {
+    "id": "CP-SURFACE-DATUM",
+    "label": "表面仍是基准",
+    "featureId": "F-SHOULDER",
+    "datum": "C",
+    "remainingSupplementaryEvidence": 1,
+    "options": [
+      {
+        "id": "REMEASURE_DATUM_SURFACE",
+        "label": "复测基准面",
+        "party": "复测方",
+        "consumesEvidence": 1,
+        "remeasureCycleHours": 20,
+        "handoffHours": 2,
+        "consequence": "消耗最后一次补证，复测周期挤占后件工期，下一件将晚交"
+      },
+      {
+        "id": "KEEP_LAST_SHIM_AND_DELIVER",
+        "label": "留最后一片垫料给交件",
+        "party": "交件方",
+        "consumesEvidence": 0,
+        "checkpointDurationHours": 0.5,
+        "consequence": "稳定基准复绑证据已充分（同代号 C、同坐标 x=16、epsilon=0），程序先行决定不再补证，保留最后一片垫料随件交付"
+      }
+    ],
+    "policy": "PROGRAM_DECIDES_FIRST_AT_CHECKPOINT",
+    "rule": "在「表面仍是基准」节点由程序先行作决定；当稳定基准复绑证据充分且多查一次会使后件越过交付期限时，选择 KEEP_LAST_SHIM_AND_DELIVER，不消耗最后一次补证"
+  },
+  "schedule": {
+    "items": [
+      {
+        "id": "T-SURFACE-DATUM",
+        "label": "「表面仍是基准」核查与补证决定",
+        "kind": "checkpoint",
+        "deadlineBefore": "2026-12-08T18:00:00+08:00",
+        "plannedDurationHours": 0.5
+      },
+      {
+        "id": "T-NEXT-DELIVERY",
+        "label": "后件：技术插画师装配者视角核对图 + 验收票交件（含最后一片垫料）",
+        "kind": "delivery",
+        "deadlineBefore": "2026-12-09T12:00:00+08:00",
+        "plannedDurationHours": 20
+      }
+    ],
+    "extraCheckDelayHours": 22,
+    "swapInstruction": "交换「表面仍是基准」与后件的交付期限"
+  },
+  "illustratorHandover": {
+    "audience": "技术插画师",
+    "viewMode": "assembler",
+    "viewLabel": "装配者视角（自垫片侧沿轴线看向轴套）",
+    "checkInstruction": "借装配者的视角核对实物：重点核对垫片环、法兰端面 A、内孔台阶面 C 与油孔/环槽位置",
+    "projectionToggle": {
+      "testId": "toggle-surface-datum-projection",
+      "targetProjectionId": "PROJ-SURFACE-C",
+      "label": "单独停用「表面仍是基准」用到的零件投影",
+      "effect": "仅隐藏内孔台阶面 C 的投影组（含 C 基准符号），箱体、垫片、轴套本体、油孔等其余投影保持显示"
+    },
+    "graphicalEntry": {
+      "actionId": "event-datum-removed-with-part",
+      "label": "基准随件拆走",
+      "entry": "web/index.html 图形工作台工具栏"
+    }
+  }
+}

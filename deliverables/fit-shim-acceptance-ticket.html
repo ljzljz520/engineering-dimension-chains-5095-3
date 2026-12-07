@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修配垫片的验收票 · TICKET-SHIM-20261207-01</title>
+<style>
+  :root{--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--blue:#1d4ed8;--red:#b91c1c;--green:#15803d;--amber:#b45309;--bg:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;line-height:1.55}
+  .ticket{max-width:980px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:36px 44px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+  .topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px double var(--ink);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:2px}
+  .meta{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;background:var(--green)}
+  .badge.reject{background:var(--red)}
+  h2{font-size:19px;margin:28px 0 10px;padding-left:10px;border-left:5px solid var(--blue)}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 14px}
+  th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+  tr.head th{background:#eef2ff;font-weight:700}
+  td:nth-child(3),th:nth-child(3){text-align:right}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+  .ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+  .st-VALID{color:var(--green)} .st-SURFACE_STILL_DATUM{color:#0369a1}
+  .st-DATUM_REMOVED_WITH_PART{color:var(--red)} .st-SEGMENT_REPLACED{color:var(--amber)}
+  .figs{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+  .figcard{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+  .figcard h3{margin:2px 4px 8px;font-size:14px;color:var(--muted)}
+  .callout{border:1px solid #93c5fd;background:#eff6ff;border-radius:10px;padding:12px 16px;margin:10px 0}
+  .callout.red{border-color:#fca5a5;background:#fef2f2}
+  .callout.green{border-color:#86efac;background:#f0fdf4}
+  .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+  .kpi div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f8fafc}
+  .kpi .v{font-size:24px;font-weight:800;color:var(--blue)}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--muted);min-height:44px}
+  .actions{max-width:980px;margin:0 auto 24px;display:flex;gap:10px;justify-content:flex-end}
+  button{font:inherit;padding:9px 18px;border-radius:9px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;font-weight:600}
+  button.ghost{background:#fff;color:var(--blue)}
+  .note{font-size:12.5px;color:var(--muted)}
+  ul.tight{margin:6px 0 6px 18px;padding:0}
+  ul.tight li{margin:3px 0}
+  @media print{
+    body{background:#fff}
+    .ticket{box-shadow:none;border:none;margin:0;max-width:none;padding:10mm}
+    .actions{display:none}
+    .figs{grid-template-columns:1.4fr 1fr}
+    h2{page-break-after:avoid} table,.figcard,.callout{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="actions">
+  <button class="ghost" onclick="location.href='../web/index.html'">打开图形工作台（交互核对）</button>
+  <button onclick="window.print()">打印 / 另存 PDF</button>
+</div>
+<article class="ticket">
+  <div class="topbar">
+    <div>
+      <h1>修配垫片的验收票</h1>
+      <div class="meta">票号 <code>TICKET-SHIM-20261207-01</code> ｜ 委托 <code>COMM-SHIM-ACCEPT-01</code> ｜ 交付对象：<strong>技术插画师</strong> ｜ 签发 2026-12-07 ｜ 单位 mm</div>
+    </div>
+    <span class="badge ">验收通过 · 准予交件</span>
+  </div>
+
+  <div class="callout green">
+    <strong>验收量：装回去的余隙 G_after = 0.30 mm</strong>（验收带 [0.10, 0.50]，拆前 0.30，Δ=0.00，同基准可比）。<br>
+    装回去的余隙 0.3 mm 落在验收带 [0.1, 0.5]，与拆前 0.3 mm 同基准可比（Δ=0.00），验收通过
+  </div>
+
+  <h2>一、两条量测链闭合台账</h2>
+  <table>
+    <tr class="head"><th>输入链</th><th>角色</th><th>封闭环</th><th>组成和</th><th>输入残差 ε</th><th>实测跨度</th><th>几何残差</th><th>结论</th></tr>
+    <tr><td>BUSH-CHAIN-BASE-01</td><td>权威链样例 BUSH-CHAIN-BASE-01（验收票据引用基线）</td><td>40.00</td><td>40.00</td><td>0.00</td><td>40.00</td><td>0.00</td><td>几何闭合</td></tr><tr><td>BUSH-CHAIN-VARIANT-01</td><td>输入副本情形 B（R2 记录值 +2 的符号核对）</td><td>40.00</td><td>42.00</td><td>-2.00</td><td>40.00</td><td>0.00</td><td>几何闭合</td></tr>
+  </table>
+  <p class="note">约定 ε = closure.value − Σ(sign·ring.value)。副本 B 的 R2 记录值 +2 只改票据录入，特征坐标未变，故几何链仍闭合（几何残差 0）。拆前/装回两条余隙链见机器票 <code>measurementChains</code>，残差均为 0。</p>
+
+  <h2>二、票据引用已失效的来源定位</h2>
+  <table>
+    <tr class="head"><th>票据引用</th><th>名称 / 基准</th><th>审计状态</th><th>当前绑定</th><th>证据</th></tr>
+    <tr><td><code>F-FACE-L</code></td><td>左端面（A）</td><td><strong class="st-VALID">引用有效</strong></td><td><code>F-FACE-L</code></td><td>特征 ID、坐标 x=0、stable=true 均未变</td></tr><tr><td><code>F-SHOULDER</code></td><td>内孔台阶面（C）</td><td><strong class="st-SURFACE_STILL_DATUM">表面仍是基准</strong></td><td><code>F-SHOULDER-NEW</code></td><td>旧特征 ID 引用 LOST，但同一稳定基准代号 C 以 F-SHOULDER-NEW 在 x=16 重建，复绑 epsilon=0</td></tr><tr><td><code>F-HOLE-OIL-1</code></td><td>径向油孔 Φ4（D）</td><td><strong class="st-DATUM_REMOVED_WITH_PART">基准随件拆走</strong></td><td><code>F-HOLE-OIL-2</code></td><td>同名新孔 F-HOLE-OIL-2（D2）位于 x=33，与旧源 x=26 相距 7 mm；按显示名复绑得到 R2=17/R3=7，偏差 +7.00/-7.00，触发 WRONG_BINDING</td></tr><tr><td><code>F-FACE-R</code></td><td>右端面（B）</td><td><strong class="st-VALID">引用有效</strong></td><td><code>F-FACE-R</code></td><td>特征 ID、坐标 x=40、stable=true 均未变</td></tr><tr><td><code>R2</code></td><td>C→D 台阶面到油孔中心（闭链段）</td><td><strong class="st-SEGMENT_REPLACED">闭链段已替换</strong></td><td><code>R2N</code></td><td>R2 替换为 R2N（C→环槽侧面 G@x=22，值 6）后，闭链残差 4，G→旧节点 D 的未覆盖跨度 4 mm；DA 释放、DB 保持</td></tr>
+  </table>
+  <div class="callout">
+    拆装后票据所引两个<strong>中间基准</strong>只有一条仍存在：<strong> C 内孔台阶面 ——「表面仍是基准」</strong>（F-SHOULDER 旧引用 LOST，按稳定代号 C 以 F-SHOULDER-NEW@x=16 同坐标复绑，ε=0）；
+    <strong>D 油孔中心平面 ——「基准随件拆走」</strong>（同名新孔 F-HOLE-OIL-2 位于 x=33，距旧源 7 mm；按显示名复绑触发 WRONG_BINDING 守卫）。
+  </div>
+
+  <h2>三、围绕「表面仍是基准」的第一次分歧</h2>
+  <div class="figs">
+    <div class="figcard"><h3>图 1 · 轴向剖视图（票据口径链 + 拆走/分歧审计叠加）</h3><svg class="eng-svg" viewBox="-18 -41 76 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="section 尺寸链图形">
+<defs><style>
+    .eng-svg{background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;display:block;width:100%;height:auto}
+    .eng-svg text{font-family:ui-sans-serif,system-ui,"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif}
+    .mat-housing{fill:#e2e8f0;stroke:#64748b;stroke-width:.22}
+    .mat-bushing{fill:#cbd5e1;stroke:#334155;stroke-width:.25}
+    .mat-flange{fill:#b6c2d2;stroke:#1e293b;stroke-width:.28}
+    .mat-shim{fill:#fcd34d;fill-opacity:.72;stroke:#b45309;stroke-width:.22}
+    .mat-shim-last{fill:#f97316;fill-opacity:.85;stroke:#9a3412;stroke-width:.22}
+    .cut{fill:#ffffff;stroke:#475569;stroke-width:.2}
+    .cut-soft{fill:#f8fafc;stroke:#64748b;stroke-width:.16}
+    .edge{stroke:#1e293b;stroke-width:.22;fill:none}
+    .edge-thin{stroke:#475569;stroke-width:.14;fill:none}
+    .centerline{stroke:#94a3b8;stroke-width:.12;stroke-dasharray:1.4 .7 .25 .7;fill:none}
+    .dim-line{stroke:#1d4ed8;stroke-width:.18;fill:none}
+    .dim-ext{stroke:#64748b;stroke-width:.12;fill:none}
+    .dim-text{fill:#1e3a8a;font-size:1.5px;font-weight:600;paint-order:stroke;stroke:#ffffff;stroke-width:.26px;stroke-linejoin:round}
+    .dim-text-sm{fill:#1e3a8a;font-size:1.2px;paint-order:stroke;stroke:#ffffff;stroke-width:.2px;stroke-linejoin:round}
+    .label{fill:#0f172a;font-size:1.45px;paint-order:stroke;stroke:#ffffff;stroke-width:.28px;stroke-linejoin:round}
+    .label-sm{fill:#334155;font-size:1.15px;paint-order:stroke;stroke:#ffffff;stroke-width:.22px;stroke-linejoin:round}
+    .title-text{fill:#0f172a;font-size:2.1px;font-weight:700;paint-order:stroke;stroke:#ffffff;stroke-width:.36px;stroke-linejoin:round}
+    .datum-box{fill:#ffffff;stroke:#0f172a;stroke-width:.2}
+    .datum-letter{fill:#0f172a;font-size:1.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .datum-tri{fill:#0f172a}
+    .hl-c{fill:#38bdf8;fill-opacity:.28;stroke:#0369a1;stroke-width:.34}
+    .hl-c-line{stroke:#0369a1;stroke-width:.4;fill:none}
+    .hl-d{stroke:#dc2626;stroke-width:.3;fill:none}
+    .removed-ghost{stroke:#dc2626;stroke-width:.22;stroke-dasharray:.9 .55;fill:none;opacity:.75}
+    .div-bracket{stroke:#dc2626;stroke-width:.32;fill:none}
+    .div-text{fill:#b91c1c;font-size:1.35px;font-weight:700;paint-order:stroke;stroke:#ffffff;stroke-width:.24px;stroke-linejoin:round}
+    .anchor-ring{stroke:#0284c7;stroke-width:.3;fill:none;stroke-dasharray:.7 .4}
+    .groove-cut{fill:#ffffff;stroke:#b45309;stroke-width:.2}
+    .view-note{fill:#475569;font-size:1.2px;paint-order:stroke;stroke:#ffffff;stroke-width:.2px;stroke-linejoin:round}
+    .kit-box{fill:#fff7ed;stroke:#ea580c;stroke-width:.2}
+  </style></defs>
+<g data-projection=""><text x="-13.5" y="-38.5" class="title-text">轴向剖视图（装配坐标与输入视图一致，单位 mm）</text></g>
+<g data-projection="PART-HOUSING"><rect x="-14.2" y="-24" width="4.3" height="48" class="mat-housing"/></g>
+<g data-projection="PART-HOUSING"><rect x="40.3" y="-24" width="4.4" height="48" class="mat-housing"/></g>
+<g data-projection="PART-HOUSING"><line x1="-9.9" y1="24" x2="-9.9" y2="-24" class="edge"/></g>
+<g data-projection="PART-HOUSING"><line x1="40.3" y1="24" x2="40.3" y2="-24" class="edge"/></g>
+<g data-projection="PART-HOUSING"><text x="-12" y="-25.6" class="label">箱体</text></g>
+<g data-projection="PART-HOUSING"><text x="42.5" y="-25.6" class="label">端盖</text></g>
+<g data-projection="PART-SHIM"><rect x="-9.9" y="-17.6" width="9.9" height="7.100000000000001" class="mat-shim"/></g>
+<g data-projection="PART-SHIM"><rect x="-9.9" y="10.5" width="9.9" height="7.100000000000001" class="mat-shim"/></g>
+<g data-projection="PART-SHIM"><line x1="-4.9" y1="-10.5" x2="-4.9" y2="-17.6" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><line x1="-4.9" y1="17.6" x2="-4.9" y2="10.5" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><line x1="-1.9000000000000004" y1="-10.5" x2="-1.9000000000000004" y2="-17.6" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><line x1="-1.9000000000000004" y1="17.6" x2="-1.9000000000000004" y2="10.5" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><line x1="-0.9000000000000004" y1="-10.5" x2="-0.9000000000000004" y2="-17.6" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><line x1="-0.9000000000000004" y1="17.6" x2="-0.9000000000000004" y2="10.5" class="edge-thin"/></g>
+<g data-projection="PART-SHIM"><text x="-2.4" y="-19.2" class="label" text-anchor="end">修配垫片组 S=9.90</text></g>
+<g data-projection="PART-SHIM"><text x="-4.95" y="19.4" class="label-sm" text-anchor="middle">5.00+3.00+1.00+0.90</text></g>
+<g data-projection="PROJ-DELIVERY-KIT"><rect x="49.2" y="10" width="4.6" height="2.6" class="kit-box"/></g>
+<g data-projection="PROJ-DELIVERY-KIT"><rect x="49.5" y="10.399999999999999" width="0.5" height="1.8" class="mat-shim-last"/></g>
+<g data-projection="PROJ-DELIVERY-KIT"><text x="51.5" y="9.2" class="label-sm" text-anchor="middle">最后一片垫料 0.50</text></g>
+<g data-projection="PROJ-DELIVERY-KIT"><text x="51.5" y="14.9" class="label-sm" text-anchor="middle">留交件包 · SHIM-L05</text></g>
+<g data-projection="PART-BUSHING"><rect x="0" y="-18" width="6" height="36" class="mat-flange"/></g>
+<g data-projection="PART-BUSHING"><rect x="6" y="-14" width="34" height="28" class="mat-bushing"/></g>
+<g data-projection="PART-BUSHING"><rect x="0" y="-10" width="16" height="20" class="cut"/></g>
+<g data-projection="PART-BUSHING"><rect x="16" y="-7" width="24" height="14" class="cut"/></g>
+<g data-projection="PART-BUSHING"><polygon points="0,18 0,-18 6,-18 6,-14 40,-14 40,14 6,14 6,18 0,18" class="edge"/></g>
+<g data-projection="PART-BUSHING"><line x1="0" y1="-10" x2="16" y2="-10" class="edge-thin"/></g>
+<g data-projection="PART-BUSHING"><line x1="0" y1="10" x2="16" y2="10" class="edge-thin"/></g>
+<g data-projection="PART-BUSHING"><line x1="16" y1="-7" x2="40" y2="-7" class="edge-thin"/></g>
+<g data-projection="PART-BUSHING"><line x1="16" y1="7" x2="40" y2="7" class="edge-thin"/></g>
+<g data-projection="PROJ-SURFACE-C"><rect x="15.7" y="-10" width="0.6" height="3" class="hl-c"/></g>
+<g data-projection="PROJ-SURFACE-C"><rect x="15.7" y="7" width="0.6" height="3" class="hl-c"/></g>
+<g data-projection="PROJ-SURFACE-C"><line x1="16" y1="-7" x2="16" y2="-10" class="hl-c-line"/></g>
+<g data-projection="PROJ-SURFACE-C"><line x1="16" y1="10" x2="16" y2="7" class="hl-c-line"/></g>
+<g data-projection="PROJ-SURFACE-C"><circle cx="16" cy="0" r="1.1" class="anchor-ring"/></g>
+<g data-projection="PROJ-SURFACE-C"><polygon points="16,-9 15.1,-10.4 16.9,-10.4" class="datum-tri"/></g>
+<g data-projection="PROJ-SURFACE-C"><line x1="16" y1="-10.4" x2="16" y2="-11.2" class="edge-thin"/></g>
+<g data-projection="PROJ-SURFACE-C"><rect x="14.5" y="-13.799999999999999" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-SURFACE-C"><text x="16" y="-12.549999999999999" class="datum-letter">C</text></g>
+<g data-projection="PROJ-SURFACE-C"><text x="14.2" y="-15.8" class="label-sm" text-anchor="end">内孔台阶面 C · 表面仍是基准</text></g>
+<g data-projection="PROJ-SURFACE-C"><text x="14.2" y="-14.2" class="label-sm" text-anchor="end">F-SHOULDER-NEW 同坐标重建</text></g>
+<g data-projection="DATUM-TAGS"><polygon points="0,-18 -0.9,-19.400000000000002 0.9,-19.400000000000002" class="datum-tri"/></g>
+<g data-projection="DATUM-TAGS"><line x1="0" y1="-19.400000000000002" x2="0" y2="-20.200000000000003" class="edge-thin"/></g>
+<g data-projection="DATUM-TAGS"><rect x="-1.5" y="-22.800000000000004" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="DATUM-TAGS"><text x="0" y="-21.55" class="datum-letter">A</text></g>
+<g data-projection="DATUM-TAGS"><text x="-1.2" y="-22.6" class="label-sm" text-anchor="end">左端面 A</text></g>
+<g data-projection="DATUM-TAGS"><polygon points="40,-14.000000000000002 39.1,-15.400000000000002 40.9,-15.400000000000002" class="datum-tri"/></g>
+<g data-projection="DATUM-TAGS"><line x1="40" y1="-15.400000000000002" x2="40" y2="-16.200000000000003" class="edge-thin"/></g>
+<g data-projection="DATUM-TAGS"><rect x="38.5" y="-18.800000000000004" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="DATUM-TAGS"><text x="40" y="-17.55" class="datum-letter">B</text></g>
+<g data-projection="DATUM-TAGS"><text x="41.4" y="-18.6" class="label-sm" text-anchor="start">右端面 B</text></g>
+<g data-projection="PROJ-HOLE-D"><rect x="24" y="-14" width="4" height="7" class="cut-soft"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="24" y1="-7" x2="24" y2="-14" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="28" y1="-7" x2="28" y2="-14" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="26" y1="15" x2="26" y2="-15" class="centerline"/></g>
+<g data-projection="PROJ-HOLE-D"><rect x="24" y="-14" width="4" height="7" class="removed-ghost"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="26" y1="14" x2="26" y2="-14" class="removed-ghost"/></g>
+<g data-projection="PROJ-HOLE-D"><rect x="31" y="-14" width="4" height="7" class="cut-soft"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="31" y1="-7" x2="31" y2="-14" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="35" y1="-7" x2="35" y2="-14" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="33" y1="15" x2="33" y2="-15" class="centerline"/></g>
+<g data-projection="PROJ-HOLE-D"><circle cx="33" cy="-14" r="0.7" class="hl-d"/></g>
+<g data-projection="DIVERGENCE"><line x1="26" y1="-29" x2="33" y2="-29" class="div-bracket"/></g>
+<g data-projection="DIVERGENCE"><line x1="26" y1="-28.2" x2="26" y2="-29.8" class="div-bracket"/></g>
+<g data-projection="DIVERGENCE"><line x1="33" y1="-28.2" x2="33" y2="-29.8" class="div-bracket"/></g>
+<g data-projection="DIVERGENCE"><text x="29.5" y="-31.2" class="div-text" text-anchor="middle">第一次分歧 · R2 节点 D 位移 +7 mm（WRONG_BINDING 守卫）</text></g>
+<g data-projection="DIVERGENCE"><text x="29.5" y="-26.8" class="div-text" text-anchor="middle">26 → 33</text></g>
+<g data-projection="PROJ-GROOVE"><rect x="22" y="-14" width="2" height="2" class="groove-cut"/></g>
+<g data-projection="PROJ-GROOVE"><rect x="22" y="12" width="2" height="2" class="groove-cut"/></g>
+<g data-projection="PROJ-GROOVE"><line x1="22" y1="-12" x2="22" y2="-14" class="hl-c-line"/></g>
+<g data-projection="PROJ-GROOVE"><polygon points="22,-13 21.1,-14.4 22.9,-14.4" class="datum-tri"/></g>
+<g data-projection="PROJ-GROOVE"><line x1="22" y1="-14.4" x2="22" y2="-15.2" class="edge-thin"/></g>
+<g data-projection="PROJ-GROOVE"><rect x="20.5" y="-17.8" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-GROOVE"><text x="22" y="-16.55" class="datum-letter">G</text></g>
+<g data-projection="PROJ-GROOVE"><text x="20" y="-19.2" class="label-sm" text-anchor="start">环槽侧面 G@22（22..24 深2）</text></g>
+<g data-projection="PROJ-GROOVE"><text x="24.6" y="11.6" class="div-text" text-anchor="start">未覆盖跨度 G→D = 4 mm</text></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="14" x2="0" y2="22" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="16" y1="14" x2="16" y2="22" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="26" y1="14" x2="26" y2="22" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="40" y1="14" x2="40" y2="22" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="20.8" x2="16" y2="20.8" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="21.3" x2="0" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="16" y1="21.3" x2="16" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="8" y="22.3" class="dim-text" text-anchor="middle">R1=16</text></g>
+<g data-projection="DIMENSIONS"><line x1="16" y1="20.8" x2="26" y2="20.8" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="16" y1="21.3" x2="16" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="26" y1="21.3" x2="26" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="21" y="22.3" class="dim-text" text-anchor="middle">R2=10</text></g>
+<g data-projection="DIMENSIONS"><line x1="26" y1="20.8" x2="40" y2="20.8" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="26" y1="21.3" x2="26" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="40" y1="21.3" x2="40" y2="20.3" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="33" y="22.3" class="dim-text" text-anchor="middle">R3=14</text></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="18" x2="0" y2="28.400000000000002" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="40" y1="14" x2="40" y2="28.400000000000002" class="dim-ext"/></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="27.6" x2="40" y2="27.6" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="20" y="29.1" class="dim-text" text-anchor="middle">C0 封闭环 · 轴套总长 = 40.00（几何残差 0）</text></g>
+<g data-projection="DIMENSIONS"><line x1="0" y1="-27.5" x2="26" y2="-27.5" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="13" y="-29" class="dim-text-sm" text-anchor="middle">DA 从动 A→D = 26（路径 R1+R2）</text></g>
+<g data-projection="DIMENSIONS"><line x1="26" y1="-25.5" x2="40" y2="-25.5" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="33" y="-24" class="dim-text-sm" text-anchor="middle">DB = 14</text></g>
+<g data-projection="PART-BUSHING"><text x="24.5" y="-0.8" class="label" text-anchor="middle">轴套（总长 C0=40.00）</text></g>
+<g data-projection="PART-HOUSING"><text x="-9.9" y="25.6" class="label-sm" text-anchor="middle">F-HOUSE-SEAT 垫片座面</text></g>
+<g data-projection="PART-HOUSING"><text x="40.3" y="25.6" class="label-sm" text-anchor="middle">F-COVER-FACE 端盖定位面</text></g>
+<g data-projection="PROJ-HOLE-D"><polygon points="26,12.8 25.1,14.200000000000001 26.9,14.200000000000001" class="datum-tri"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="26" y1="14.200000000000001" x2="26" y2="15" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><rect x="24.5" y="15.000000000000002" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-HOLE-D"><text x="26" y="16.35" class="datum-letter">D</text></g>
+<g data-projection="PROJ-HOLE-D"><text x="27.2" y="18.9" class="label-sm" text-anchor="end">旧源 D · F-HOLE-OIL-1@26（随件拆走）</text></g>
+<g data-projection="PROJ-HOLE-D"><polygon points="33,12.8 32.1,14.200000000000001 33.9,14.200000000000001" class="datum-tri"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="33" y1="14.200000000000001" x2="33" y2="15" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><rect x="31.5" y="15.000000000000002" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-HOLE-D"><text x="33" y="16.35" class="datum-letter">D2</text></g>
+<g data-projection="PROJ-HOLE-D"><text x="34.5" y="18.8" class="label-sm" text-anchor="start">同名新孔 F-HOLE-OIL-2@33（D2）</text></g>
+<g data-projection="DIMENSIONS"><line x1="40" y1="-22.5" x2="40.3" y2="-22.5" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="40" y1="-21.9" x2="40" y2="-23.1" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><line x1="40.3" y1="-21.9" x2="40.3" y2="-23.1" class="dim-line"/></g>
+<g data-projection="DIMENSIONS"><text x="41.6" y="-23.6" class="dim-text" text-anchor="start">装回去的余隙 g=0.30</text></g>
+<g data-projection=""><text x="-13.5" y="31" class="view-note">视线/坐标：x 轴向（mm）；剖面线区为零件材料。图形入口动作「基准随件拆走」可替换 D 源并定位首次分歧。</text></g>
+</svg></div>
+    <div class="figcard"><h3>图 2 · 装配者视角（自垫片侧沿 +x 核对实物）</h3><svg class="eng-svg" viewBox="-27 -29 56 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="assembler 尺寸链图形">
+<defs><style>
+    .eng-svg{background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;display:block;width:100%;height:auto}
+    .eng-svg text{font-family:ui-sans-serif,system-ui,"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif}
+    .mat-housing{fill:#e2e8f0;stroke:#64748b;stroke-width:.22}
+    .mat-bushing{fill:#cbd5e1;stroke:#334155;stroke-width:.25}
+    .mat-flange{fill:#b6c2d2;stroke:#1e293b;stroke-width:.28}
+    .mat-shim{fill:#fcd34d;fill-opacity:.72;stroke:#b45309;stroke-width:.22}
+    .mat-shim-last{fill:#f97316;fill-opacity:.85;stroke:#9a3412;stroke-width:.22}
+    .cut{fill:#ffffff;stroke:#475569;stroke-width:.2}
+    .cut-soft{fill:#f8fafc;stroke:#64748b;stroke-width:.16}
+    .edge{stroke:#1e293b;stroke-width:.22;fill:none}
+    .edge-thin{stroke:#475569;stroke-width:.14;fill:none}
+    .centerline{stroke:#94a3b8;stroke-width:.12;stroke-dasharray:1.4 .7 .25 .7;fill:none}
+    .dim-line{stroke:#1d4ed8;stroke-width:.18;fill:none}
+    .dim-ext{stroke:#64748b;stroke-width:.12;fill:none}
+    .dim-text{fill:#1e3a8a;font-size:1.5px;font-weight:600;paint-order:stroke;stroke:#ffffff;stroke-width:.26px;stroke-linejoin:round}
+    .dim-text-sm{fill:#1e3a8a;font-size:1.2px;paint-order:stroke;stroke:#ffffff;stroke-width:.2px;stroke-linejoin:round}
+    .label{fill:#0f172a;font-size:1.45px;paint-order:stroke;stroke:#ffffff;stroke-width:.28px;stroke-linejoin:round}
+    .label-sm{fill:#334155;font-size:1.15px;paint-order:stroke;stroke:#ffffff;stroke-width:.22px;stroke-linejoin:round}
+    .title-text{fill:#0f172a;font-size:2.1px;font-weight:700;paint-order:stroke;stroke:#ffffff;stroke-width:.36px;stroke-linejoin:round}
+    .datum-box{fill:#ffffff;stroke:#0f172a;stroke-width:.2}
+    .datum-letter{fill:#0f172a;font-size:1.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .datum-tri{fill:#0f172a}
+    .hl-c{fill:#38bdf8;fill-opacity:.28;stroke:#0369a1;stroke-width:.34}
+    .hl-c-line{stroke:#0369a1;stroke-width:.4;fill:none}
+    .hl-d{stroke:#dc2626;stroke-width:.3;fill:none}
+    .removed-ghost{stroke:#dc2626;stroke-width:.22;stroke-dasharray:.9 .55;fill:none;opacity:.75}
+    .div-bracket{stroke:#dc2626;stroke-width:.32;fill:none}
+    .div-text{fill:#b91c1c;font-size:1.35px;font-weight:700;paint-order:stroke;stroke:#ffffff;stroke-width:.24px;stroke-linejoin:round}
+    .anchor-ring{stroke:#0284c7;stroke-width:.3;fill:none;stroke-dasharray:.7 .4}
+    .groove-cut{fill:#ffffff;stroke:#b45309;stroke-width:.2}
+    .view-note{fill:#475569;font-size:1.2px;paint-order:stroke;stroke:#ffffff;stroke-width:.2px;stroke-linejoin:round}
+    .kit-box{fill:#fff7ed;stroke:#ea580c;stroke-width:.2}
+  </style></defs>
+<g data-projection=""><text x="0" y="-25.8" class="title-text" text-anchor="middle">装配者视角（自垫片侧沿轴线 +x 看向轴套，单位 mm）</text></g>
+<g data-projection=""><text x="0" y="27" class="view-note" text-anchor="middle">视线：箱体垫片座面 → 垫片环 → 法兰端面 A → 孔内台阶 C → 深处油孔/环槽</text></g>
+<g data-projection="PART-HOUSING"><circle cx="0" cy="0" r="23" class="mat-housing"/></g>
+<g data-projection="PART-HOUSING"><circle cx="0" cy="0" r="20.5" class="edge"/></g>
+<g data-projection="PART-HOUSING"><text x="0" y="-22.2" class="label-sm" text-anchor="middle">箱体座孔</text></g>
+<g data-projection="PART-SHIM"><circle cx="0" cy="0" r="17.6" class="mat-shim"/></g>
+<g data-projection="PART-SHIM"><circle cx="0" cy="0" r="10.5" class="cut"/></g>
+<g data-projection="PART-SHIM"><circle cx="0" cy="0" r="17.6" class="edge"/></g>
+<g data-projection="PART-SHIM"><text x="0" y="-19.6" class="label" text-anchor="middle">修配垫片环（轴向厚 S=9.90）</text></g>
+<g data-projection="PART-BUSHING"><circle cx="0" cy="0" r="18" class="mat-flange"/></g>
+<g data-projection="PART-BUSHING"><circle cx="0" cy="0" r="18" class="edge"/></g>
+<g data-projection="PART-BUSHING"><circle cx="0" cy="0" r="14" class="edge-thin"/></g>
+<g data-projection="PART-BUSHING"><circle cx="0" cy="0" r="10" class="cut"/></g>
+<g data-projection="DATUM-TAGS"><polygon points="18,2.6 17.1,1.2 18.9,1.2" class="datum-tri"/></g>
+<g data-projection="DATUM-TAGS"><line x1="18" y1="1.2" x2="18" y2="0.4" class="edge-thin"/></g>
+<g data-projection="DATUM-TAGS"><rect x="16.5" y="-2.2" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="DATUM-TAGS"><text x="18" y="-0.95" class="datum-letter">A</text></g>
+<g data-projection="DATUM-TAGS"><text x="19.6" y="-1.2" class="label-sm" text-anchor="start">法兰左端面 A</text></g>
+<g data-projection="PROJ-SURFACE-C"><circle cx="0" cy="0" r="10" class="hl-c"/></g>
+<g data-projection="PROJ-SURFACE-C"><circle cx="0" cy="0" r="7" class="cut"/></g>
+<g data-projection="PROJ-SURFACE-C"><circle cx="0" cy="0" r="7" class="hl-c-line"/></g>
+<g data-projection="PROJ-SURFACE-C"><circle cx="0" cy="0" r="10" class="hl-c-line"/></g>
+<g data-projection="PROJ-SURFACE-C"><polygon points="-10,-6.9 -10.9,-8.3 -9.1,-8.3" class="datum-tri"/></g>
+<g data-projection="PROJ-SURFACE-C"><line x1="-10" y1="-8.3" x2="-10" y2="-9.1" class="edge-thin"/></g>
+<g data-projection="PROJ-SURFACE-C"><rect x="-11.5" y="-11.7" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-SURFACE-C"><text x="-10" y="-10.45" class="datum-letter">C</text></g>
+<g data-projection="PROJ-SURFACE-C"><text x="-11" y="-14.2" class="label-sm" text-anchor="end">内孔台阶面 C · 表面仍是基准</text></g>
+<g data-projection="PROJ-SURFACE-C"><text x="-11" y="-12.6" class="label-sm" text-anchor="end">（x=16 深处）</text></g>
+<g data-projection="PROJ-GROOVE"><circle cx="0" cy="0" r="12" class="removed-ghost"/></g>
+<g data-projection="PROJ-GROOVE"><text x="12.6" y="11.6" class="label-sm" text-anchor="start">环槽底圆 r12（G@22..24）</text></g>
+<g data-projection="PROJ-HOLE-D"><rect x="-2" y="-14" width="4" height="7" class="cut-soft"/></g>
+<g data-projection="PROJ-HOLE-D"><circle cx="0" cy="-14" r="1.4" class="edge"/></g>
+<g data-projection="PROJ-HOLE-D"><polygon points="0,-14.000000000000002 -0.9,-15.400000000000002 0.9,-15.400000000000002" class="datum-tri"/></g>
+<g data-projection="PROJ-HOLE-D"><line x1="0" y1="-15.400000000000002" x2="0" y2="-16.200000000000003" class="edge-thin"/></g>
+<g data-projection="PROJ-HOLE-D"><rect x="-1.5" y="-18.800000000000004" width="3" height="2.6" class="datum-box"/></g>
+<g data-projection="PROJ-HOLE-D"><text x="0" y="-17.55" class="datum-letter">D2</text></g>
+<g data-projection="PROJ-HOLE-D"><text x="0" y="17.5" class="label-sm" text-anchor="middle">油孔角向投影相同；轴向 26→33 的分歧须回剖视图 R2 定位</text></g>
+<g data-projection="PROJ-DELIVERY-KIT"><rect x="12.5" y="19.3" width="9.5" height="3.2" class="kit-box"/></g>
+<g data-projection="PROJ-DELIVERY-KIT"><rect x="13" y="19.700000000000003" width="0.5" height="2.4" class="mat-shim-last"/></g>
+<g data-projection="PROJ-DELIVERY-KIT"><text x="17.4" y="24" class="label-sm" text-anchor="middle">最后一片垫料 0.50 留交件</text></g>
+</svg></div>
+  </div>
+  <div class="callout red">
+    以锚点 <strong>F-SHOULDER / C（表面仍是基准，x=16）</strong> 为起点沿链向 B，结果第一次分歧出现在 <strong>R2（C→D）</strong>：节点由 F-HOLE-OIL-1@26 变为 F-HOLE-OIL-2@33，位移 <strong>+7 mm</strong>；朴素同名复绑 R2=17（偏差 +7）、R3=7（偏差 −7），守卫 <code>WRONG_BINDING</code>。
+    放弃旧基准按新名复绑虽能闭合新尺寸（16+17+7=40），但基准帧由 D 换成 D2，<strong>修配后的余隙不再能与拆前比较</strong>，故验收采用「稳定基准锚定 + A/B 封闭端实测」路径。
+  </div>
+
+  <h2>四、装回去的余隙复核</h2>
+  <div class="kpi">
+    <div><div class="v">0.30</div><div class="l">拆前余隙 G_pre</div></div>
+    <div><div class="v">0.30</div><div class="l">装回去的余隙 G_after</div></div>
+    <div><div class="v">0.00</div><div class="l">差值 Δ（容差 ±0.02）</div></div>
+    <div><div class="v">在带内</div><div class="l">验收带 [0.10, 0.50]</div></div>
+  </div>
+  <table>
+    <tr class="head"><th>余隙链环</th><th>数值 (mm)</th><th>符号</th><th>来源</th></tr>
+    <tr><td>H-HOUSE 箱体定位跨度（垫片座面→端盖面，箱体未拆）</td><td>50.20</td><td>+1</td><td>F-HOUSE-SEAT@-9.90 → F-COVER-FACE@40.30</td></tr>
+    <tr><td>L-BUSH 轴套总长（CH-BUSH-01 封闭环 C0 几何实测）</td><td>40.00</td><td>−1</td><td>F-FACE-L@0 → F-FACE-R@40（两份输入几何残差 0）</td></tr>
+    <tr><td>S-SHIM 修配垫片组（5.00+3.00+1.00+0.90）</td><td>9.90</td><td>−1</td><td>拆前记录与装回复算一致</td></tr>
+    <tr class="head"><td>闭合量 G = H − L − S</td><td>0.30</td><td>—</td><td>验收量「装回去的余隙」</td></tr>
+  </table>
+  <p class="note">库存最后一片垫料 <code>SHIM-L05</code>（0.50 mm）不投入装回，按节点决定留交件包。</p>
+
+  <h2>五、节点先行决定与交付期限交换</h2>
+  <div class="callout">
+    <strong>程序在「表面仍是基准」先行作决定：留最后一片垫料给交件</strong>（DECIDE_NOW_KEEP_LAST_SHIM）。该节点仅剩 1 次补证；稳定复绑证据已充分（同代号 C、同坐标 x=16、ε=0），故消耗补证 <strong>0</strong> 次、保留最后一片垫料；若多查一次（复测基准面，+22h），后件将对原期限晚交 2 h。
+  </div>
+  <table>
+    <tr class="head"><th>交付项</th><th>交换前期限</th><th>交换后期限</th><th>决定后 ETA</th><th>对交换后期限</th><th>余量(h)</th></tr>
+    <tr><td>「表面仍是基准」核查与补证决定</td><td>2026-12-08 18:00:00 CST</td><td>2026-12-09 12:00:00 CST</td><td>2026-12-07 20:30:00 CST</td><td><span class="ok">按期</span></td><td>39.5</td></tr><tr><td>后件：技术插画师装配者视角核对图 + 验收票交件（含最后一片垫料）</td><td>2026-12-09 12:00:00 CST</td><td>2026-12-08 18:00:00 CST</td><td>2026-12-08 16:30:00 CST</td><td><span class="ok">按期</span></td><td>1.5</td></tr>
+  </table>
+  <p class="note">交换「表面仍是基准」与后件的交付期限后再核对余隙：决定-now 路径下后件 ETA 为 2026-12-08 16:30:00 CST，对交换后期限 2026-12-08 18:00:00 CST 余量 1.5 h；若多查一次则晚约 20 h。</p>
+
+  <h2>六、致技术插画师的核对项</h2>
+  <ul class="tight">
+    <li>在图形工作台切换「装配者视角（自垫片侧沿轴线看向轴套）」，借装配者的视角核对实物：重点核对垫片环、法兰端面 A、内孔台阶面 C 与油孔/环槽位置。</li>
+    <li>使用专用开关 <strong>「单独停用「表面仍是基准」用到的零件投影」</strong>（<code>toggle-surface-datum-projection</code>）：仅隐藏内孔台阶面 C 的投影组（含 C 基准符号），箱体、垫片、轴套本体、油孔等其余投影保持显示。</li>
+    <li>点击图形入口 <strong>「基准随件拆走」</strong> 查看失效来源接入与首次分歧定位；可切换票据/实测口径。</li>
+    <li>本票图 1/图 2 即工作台同一内核渲染，标注数值以第 4 节 G_after=0.30 mm 为准。</li>
+  </ul>
+
+  <h2>七、输入预言值自检（24/24 通过）</h2>
+  <table>
+    <tr class="head"><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr>
+    <tr><td>样例输入闭合残差</td><td>0</td><td>0</td><td><span class="ok">通过</span></td></tr><tr><td>样例几何残差</td><td>0</td><td>0</td><td><span class="ok">通过</span></td></tr><tr><td>样例三组成环构造闭合量</td><td>40</td><td>40</td><td><span class="ok">通过</span></td></tr><tr><td>样例平面坐标映射</td><td>"{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}"</td><td>"{\"F-FACE-L\":0,\"F-SHOULDER\":16,\"F-HOLE-OIL-1\":26,\"F-FACE-R\":40}"</td><td><span class="ok">通过</span></td></tr><tr><td>副本 B 输入残差（R2 10→12）</td><td>-2</td><td>-2</td><td><span class="ok">通过</span></td></tr><tr><td>副本 B 几何残差（坐标未变）</td><td>0</td><td>0</td><td><span class="ok">通过</span></td></tr><tr><td>副本 B 构造闭合量</td><td>42</td><td>42</td><td><span class="ok">通过</span></td></tr><tr><td>稳定重建后旧引用状态</td><td>"LOST"</td><td>"LOST"</td><td><span class="ok">通过</span></td></tr><tr><td>稳定基准策略复绑目标</td><td>"F-SHOULDER-NEW"</td><td>"F-SHOULDER-NEW"</td><td><span class="ok">通过</span></td></tr><tr><td>稳定复绑残差</td><td>0</td><td>0</td><td><span class="ok">通过</span></td></tr><tr><td>同名孔禁止自动复绑</td><td>false</td><td>false</td><td><span class="ok">通过</span></td></tr><tr><td>同名替换后引用状态</td><td>"LOST"</td><td>"LOST"</td><td><span class="ok">通过</span></td></tr><tr><td>新旧孔最近距离</td><td>7</td><td>7</td><td><span class="ok">通过</span></td></tr><tr><td>朴素同名复绑 R2 实测</td><td>17</td><td>17</td><td><span class="ok">通过</span></td></tr><tr><td>朴素同名复绑 R3 实测</td><td>7</td><td>7</td><td><span class="ok">通过</span></td></tr><tr><td>R2 偏差</td><td>7</td><td>7</td><td><span class="ok">通过</span></td></tr><tr><td>R3 偏差</td><td>-7</td><td>-7</td><td><span class="ok">通过</span></td></tr><tr><td>错误绑定守卫</td><td>"WRONG_BINDING"</td><td>"WRONG_BINDING"</td><td><span class="ok">通过</span></td></tr><tr><td>段替换输入残差</td><td>4</td><td>4</td><td><span class="ok">通过</span></td></tr><tr><td>段替换几何残差</td><td>4</td><td>4</td><td><span class="ok">通过</span></td></tr><tr><td>未覆盖跨度</td><td>4</td><td>4</td><td><span class="ok">通过</span></td></tr><tr><td>释放的从动尺寸</td><td>"DA"</td><td>"DA"</td><td><span class="ok">通过</span></td></tr><tr><td>保持的从动尺寸</td><td>"DB"</td><td>"DB"</td><td><span class="ok">通过</span></td></tr><tr><td>副本 B 场景预言一致</td><td>true</td><td>true</td><td><span class="ok">通过</span></td></tr>
+  </table>
+
+  <div class="sign">
+    <div>尺寸链工程编制<br>签字 / 日期</div>
+    <div>技术插画师核对<br>（装配者视角 + C 投影停用）</div>
+    <div>装配者实测<br>装回去的余隙</div>
+    <div>验收签认<br>以装回去的余隙为准</div>
+  </div>
+  <p class="note" style="margin-top:18px">生成：尺寸链图形工作台内核 v1.0.0 ｜ 2026-12-07T20:44:57.911Z ｜ 机器票：deliverables/fit-shim-acceptance-ticket.json</p>
+</article>
+</body>
+</html>
